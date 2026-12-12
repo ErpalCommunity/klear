@@ -1,6 +1,9 @@
 # klear — Plain-English Solana Token Safety Shield, Wallet Scanner & Blink
 
-**Check any Solana token or scan your wallet in 2 seconds before you trade — with a live Round-Trip Exit Test, Privy Solana wallets, Jupiter Safe Swap, and shareable Solana Blinks.**
+**Check any Solana token or scan your wallet in 2 seconds before you trade — with a live Round-Trip Exit Test, Onchain Wallet Vulnerability & Post-Quantum Audit, Privy Solana wallets, Jupiter Safe Swap, and shareable Solana Blinks.**
+
+- **Live Demo:** [https://klear-delta.vercel.app](https://klear-delta.vercel.app)
+- **Solana Blink Preview (`JUP`):** [Open in dial.to](https://dial.to/?action=solana-action%3Ahttps%3A%2F%2Fklear-delta.vercel.app%2Fapi%2Factions%2Fcheck%3Ftoken%3DJUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN)
 
 Built for the **Superteam × CoinGecko Long Tail Hackathon** (*Consumer Apps with CoinGecko Data* track).
 
