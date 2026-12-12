@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #08090a;
+  --foreground: #f5f7fa;
 }
 
 @theme inline {
@@ -12,15 +12,95 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  background-color: #08090a;
+  color: #f5f7fa;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    var(--font-geist-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Match Privy Modal to klear's borderless matte-dark palette & crisp radii */
+#privy-dialog,
+#privy-modal-content,
+[data-privy-modal],
+.privy-dialog {
+  --privy-color-background: #121417 !important;
+  --privy-color-background-2: #1a1d21 !important;
+  --privy-color-foreground: #f5f7fa !important;
+  --privy-color-foreground-2: #a7b2c2 !important;
+  --privy-color-foreground-3: #7b8698 !important;
+  --privy-color-foreground-4: #5e6878 !important;
+  --privy-color-accent: #10b981 !important;
+  --privy-color-accent-dark: #059669 !important;
+  --privy-color-accent-light: #34d399 !important;
+  --privy-color-border-default: transparent !important;
+  --privy-color-border-interactive: transparent !important;
+  --privy-color-border-interactive-hover: transparent !important;
+  --privy-border-radius-xs: 4px !important;
+  --privy-border-radius-sm: 6px !important;
+  --privy-border-radius-md: 8px !important;
+  --privy-border-radius-mdlg: 8px !important;
+  --privy-border-radius-lg: 10px !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    system-ui, sans-serif !important;
+}
+
+#privy-modal-content {
+  background-color: #121417 !important;
+  border: none !important;
+  border-radius: 10px !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75) !important;
+}
+
+#privy-modal-content button[class*="login-method"],
+#privy-modal-content .login-method-button,
+#privy-modal-content [data-testid="wallet-button"],
+#privy-modal-content div[role="dialog"] button:not([aria-label="close modal"]),
+#privy-modal-content form > div {
+  background-color: #1a1d21 !important;
+  border: none !important;
+  border-color: transparent !important;
+  border-radius: 8px !important;
+  transition: background-color 0.15s ease !important;
+}
+
+#privy-modal-content button:not([aria-label="close modal"]):not([type="submit"]) {
+  background-color: #1a1d21 !important;
+  color: #f5f7fa !important;
+  border: none !important;
+  border-radius: 8px !important;
+}
+
+#privy-modal-content button:not([aria-label="close modal"]):not([type="submit"]):hover {
+  background-color: #23272e !important;
+  color: #ffffff !important;
+}
+
+#privy-modal-content input {
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 8px !important;
+}
+
+#privy-modal-content [aria-label="close modal"] {
+  background-color: #1a1d21 !important;
+  border: none !important;
+  border-radius: 6px !important;
+}
+
+#privy-modal-content img[alt="logo"],
+#privy-modal-content img[src*="klear-mark.svg"] {
+  background: transparent !important;
+  border-radius: 0 !important;
+  height: 36px !important;
+  width: 36px !important;
 }
