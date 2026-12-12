@@ -5,9 +5,14 @@ import {
   AlertTriangle,
   ArrowRight,
   CheckCircle2,
+  Coins,
+  Cpu,
+  KeyRound,
   Loader2,
+  Lock,
   Search,
   ShieldAlert,
+  ShieldCheck,
   Wallet,
   X,
 } from "lucide-react";
@@ -270,6 +275,143 @@ export function WalletScannerView({
               </div>
             </div>
           </div>
+
+          {/* Onchain Wallet Vulnerability & Post-Quantum Readiness Audit */}
+          {scan.securityAudit && (
+            <div className="rounded-lg bg-[#121417] p-4">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <ShieldCheck
+                    className={`h-4 w-4 ${
+                      scan.securityAudit.verdict === "clean"
+                        ? "text-emerald-400"
+                        : scan.securityAudit.verdict === "attention"
+                          ? "text-amber-400"
+                          : "text-rose-400"
+                    }`}
+                    strokeWidth={2.5}
+                  />
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-[#8A94A6]">
+                    Wallet Vulnerability &amp; Post-Quantum Audit
+                  </h2>
+                </div>
+                <span
+                  className={`inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-bold tabular-nums ${
+                    scan.securityAudit.verdict === "clean"
+                      ? "bg-emerald-500/15 text-emerald-400"
+                      : scan.securityAudit.verdict === "attention"
+                        ? "bg-amber-500/15 text-amber-400"
+                        : "bg-rose-500/15 text-rose-400"
+                  }`}
+                >
+                  Health {scan.securityAudit.score}/100
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                {/* 1. Active Token Approvals (Delegates) */}
+                <div className="rounded-md bg-[#1A1D21] p-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-white">
+                      <KeyRound
+                        className={`h-3.5 w-3.5 ${
+                          scan.securityAudit.delegatedApprovals.length === 0
+                            ? "text-emerald-400"
+                            : "text-rose-400"
+                        }`}
+                        strokeWidth={2.5}
+                      />
+                      <span>Token Approvals (Delegates)</span>
+                    </div>
+                    <span
+                      className={`whitespace-nowrap rounded px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${
+                        scan.securityAudit.delegatedApprovals.length === 0
+                          ? "bg-emerald-500/15 text-emerald-400"
+                          : "bg-rose-500/15 text-rose-400"
+                      }`}
+                    >
+                      {scan.securityAudit.delegatedApprovals.length === 0
+                        ? "None Active"
+                        : `${scan.securityAudit.delegatedApprovals.length} Active`}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-[11px] font-medium leading-relaxed text-[#8A94A6]">
+                    {scan.securityAudit.delegatedApprovals.length === 0
+                      ? "No third-party dApps have delegated permission to spend tokens from this wallet."
+                      : `Warning: ${scan.securityAudit.delegatedApprovals.map((d) => d.symbol).join(", ")} have active delegate approvals. Revoke unused approvals in your wallet settings.`}
+                  </p>
+                </div>
+
+                {/* 2. Frozen Token Accounts */}
+                <div className="rounded-md bg-[#1A1D21] p-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-white">
+                      <Lock
+                        className={`h-3.5 w-3.5 ${
+                          scan.securityAudit.frozenAccountsCount === 0
+                            ? "text-emerald-400"
+                            : "text-amber-400"
+                        }`}
+                        strokeWidth={2.5}
+                      />
+                      <span>Frozen Token Accounts</span>
+                    </div>
+                    <span
+                      className={`whitespace-nowrap rounded px-1.5 py-0.5 text-[10px] font-bold tabular-nums ${
+                        scan.securityAudit.frozenAccountsCount === 0
+                          ? "bg-emerald-500/15 text-emerald-400"
+                          : "bg-amber-500/15 text-amber-400"
+                      }`}
+                    >
+                      {scan.securityAudit.frozenAccountsCount === 0
+                        ? "0 Frozen"
+                        : `${scan.securityAudit.frozenAccountsCount} Frozen`}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-[11px] font-medium leading-relaxed text-[#8A94A6]">
+                    {scan.securityAudit.frozenAccountsCount === 0
+                      ? "None of your SPL token accounts are frozen by an issuer freeze authority."
+                      : `${scan.securityAudit.frozenAccountsCount} token account(s) are locked by their issuer and cannot be transferred or sold.`}
+                  </p>
+                </div>
+
+                {/* 3. Reclaimable Rent */}
+                <div className="rounded-md bg-[#1A1D21] p-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-white">
+                      <Coins className="h-3.5 w-3.5 text-emerald-400" strokeWidth={2.5} />
+                      <span>Empty Accounts (Locked Rent)</span>
+                    </div>
+                    <span className="whitespace-nowrap rounded bg-[#23272E] px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-white">
+                      {scan.securityAudit.emptyAccountsCount} ·{" "}
+                      {scan.securityAudit.reclaimableRentSol.toFixed(3)} SOL
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-[11px] font-medium leading-relaxed text-[#8A94A6]">
+                    {scan.securityAudit.emptyAccountsCount > 0
+                      ? `You have ${scan.securityAudit.emptyAccountsCount} zero-balance token accounts locking ~${formatFiat(scan.securityAudit.reclaimableRentUsd, currency, rates)} in reclaimable SOL rent.`
+                      : "Clean wallet — no SOL rent locked in empty SPL token accounts."}
+                  </p>
+                </div>
+
+                {/* 4. Post-Quantum Readiness (Ed25519 Exposure) */}
+                <div className="rounded-md bg-[#1A1D21] p-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-white">
+                      <Cpu className="h-3.5 w-3.5 text-violet-400" strokeWidth={2.5} />
+                      <span>Post-Quantum Readiness</span>
+                    </div>
+                    <span className="whitespace-nowrap rounded bg-violet-500/15 px-1.5 py-0.5 text-[10px] font-bold text-violet-300">
+                      {scan.securityAudit.postQuantumHeadline}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-[11px] font-medium leading-relaxed text-[#8A94A6]">
+                    {scan.securityAudit.postQuantumAdvice}
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Holdings List */}
           <div className="rounded-lg bg-[#121417] p-4">

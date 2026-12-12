@@ -146,6 +146,27 @@ export interface WalletTokenHolding {
   statusReason: string;
 }
 
+export interface WalletDelegatedApproval {
+  mint: string;
+  symbol: string;
+  delegate: string;
+  delegatedAmount: number;
+}
+
+export interface WalletSecurityAudit {
+  score: number;
+  verdict: "clean" | "attention" | "at_risk";
+  delegatedApprovals: WalletDelegatedApproval[];
+  frozenAccountsCount: number;
+  emptyAccountsCount: number;
+  reclaimableRentSol: number;
+  reclaimableRentUsd: number;
+  hasOnchainActivity: boolean;
+  postQuantumStatus: "active_ed25519" | "unused_ed25519";
+  postQuantumHeadline: string;
+  postQuantumAdvice: string;
+}
+
 export interface WalletScanReport {
   walletAddress: string;
   solBalance: number;
@@ -156,6 +177,7 @@ export interface WalletScanReport {
   safeCount: number;
   cautionCount: number;
   riskyCount: number;
+  securityAudit: WalletSecurityAudit;
   holdings: WalletTokenHolding[];
   scannedAt: string;
 }

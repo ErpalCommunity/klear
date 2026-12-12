@@ -16,7 +16,7 @@ Most people new to Solana get burned by the same traps: buying a token with thin
 
 1. **5 Plain-English Token Safety Checks** — Green / Yellow / Red verdict answering 5 human questions (Mint/Freeze control, Liquidity & Exit, Pool Age, Buy/Sell Pressure, Whale Concentration).
 2. **Live Round-Trip Exit Reality Test (`$100 → $99.78`)** — Simulates buying with SOL and immediately selling back via Jupiter to prove the token is actually sellable (honeypot detection) and shows exact round-trip spread in plain USD / EUR / GBP.
-3. **1-Click Wallet Safety Scanner** — Connect via **Privy** (external Solana wallet or auto-created embedded Solana wallet) or paste any Solana address to price every SPL token via CoinGecko batch endpoints and flag risky/illiquid holdings.
+3. **1-Click Wallet Safety Scanner & Vulnerability Audit** — Connect via **Privy** or paste any Solana address to price every SPL token via CoinGecko batch endpoints, flag risky/illiquid holdings, detect **active third-party token approvals (delegates)**, **frozen token accounts**, **reclaimable SOL rent**, and evaluate **Ed25519 Post-Quantum readiness** directly from Solana RPC.
 4. **Safe Swap + Shareable Solana Blinks** — Execute live swaps right from your wallet with a high-risk safety confirmation guard, or share any verdict as a spec-compliant Solana Blink for X, Phantom, and `dial.to`.
 
 ---
