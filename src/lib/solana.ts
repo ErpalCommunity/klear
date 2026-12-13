@@ -14,7 +14,9 @@ export function isValidSolanaAddress(address: string): boolean {
 
 export function getSolanaConnection(): Connection {
   const rpcUrl =
-    process.env.NEXT_PUBLIC_SOLANA_RPC_URL?.trim() || "https://api.mainnet-beta.solana.com";
+    process.env.SOLANA_RPC_URL?.trim() ||
+    process.env.NEXT_PUBLIC_SOLANA_RPC_URL?.trim() ||
+    "https://api.mainnet-beta.solana.com";
   return new Connection(rpcUrl, "confirmed");
 }
 
