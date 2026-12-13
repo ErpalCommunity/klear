@@ -101,6 +101,18 @@ input[type="number"]::-webkit-outer-spin-button {
 #privy-modal-content img[src*="klear-mark.svg"] {
   background: transparent !important;
   border-radius: 0 !important;
-  height: 36px !important;
-  width: 36px !important;
+  height: 40px !important;
+  width: 40px !important;
+}
+
+/* Replace Privy's generic gray wallet circle on "Select your wallet" with our floating klear mark */
+#privy-modal-content div:has(> svg[width="32"][height="32"]):has(+ div > h3) {
+  background: url("/klear-mark.svg") center / 40px 40px no-repeat !important;
+  border-radius: 0 !important;
+  width: 44px !important;
+  height: 44px !important;
+}
+
+#privy-modal-content div:has(> svg[width="32"][height="32"]):has(+ div > h3) > svg {
+  display: none !important;
 }
