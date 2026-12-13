@@ -105,7 +105,7 @@ export function BlinkPreviewClient({ token }: { token?: string }) {
   const fullActionUrl =
     typeof window !== "undefined"
       ? `${window.location.origin}${actionPath}`
-      : `https://klear-delta.vercel.app${actionPath}`;
+      : `https://klear.fun${actionPath}`;
 
   const fixedActions = (actionData?.links?.actions || []).filter((a) => !a.parameters?.length);
   const paramAction = (actionData?.links?.actions || []).find((a) => a.parameters?.length);

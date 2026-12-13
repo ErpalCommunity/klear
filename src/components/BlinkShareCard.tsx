@@ -16,7 +16,7 @@ export function BlinkShareCard({ report }: BlinkShareCardProps) {
   const origin =
     typeof window !== "undefined"
       ? window.location.origin
-      : process.env.NEXT_PUBLIC_APP_URL || "https://klear-delta.vercel.app";
+      : process.env.NEXT_PUBLIC_APP_URL || "https://klear.fun";
 
   const actionUrl = `${origin}/api/actions/check?token=${encodeURIComponent(report.address)}`;
   const blinkPreviewPath = `/blink?token=${encodeURIComponent(report.address)}`;

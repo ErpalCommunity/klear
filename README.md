@@ -2,8 +2,8 @@
 
 **Check any Solana token or scan your wallet in 2 seconds before you trade — with a live Round-Trip Exit Test, Onchain Wallet Vulnerability & Post-Quantum Audit, Privy Solana wallets, Jupiter Safe Swap, and shareable Solana Blinks.**
 
-- **Live Demo:** [https://klear-delta.vercel.app](https://klear-delta.vercel.app)
-- **Live Solana Blink Preview (`JUP`):** [https://klear-delta.vercel.app/blink?token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN](https://klear-delta.vercel.app/blink?token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN)
+- **Live Demo:** [https://klear.fun](https://klear.fun)
+- **Live Solana Blink Preview (`JUP`):** [https://klear.fun/blink?token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN](https://klear.fun/blink?token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN)
 
 Built for the **Superteam × CoinGecko Long Tail Hackathon** (*Consumer Apps with CoinGecko Data* track).
 
