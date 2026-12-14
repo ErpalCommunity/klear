@@ -1,13 +1,33 @@
 # klear — Plain-English Solana Token Safety Shield, Wallet Scanner & Blink
 
+[![Next.js 15](https://img.shields.io/badge/Next.js-15-000000?style=flat-square&logo=nextdotjs)](https://nextjs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Solana Mainnet](https://img.shields.io/badge/Solana-Mainnet-14F195?style=flat-square&logo=solana&logoColor=black)](https://solana.com)
+[![CoinGecko API](https://img.shields.io/badge/Data-CoinGecko%20API-8DC63F?style=flat-square)](https://www.coingecko.com/en/api)
+[![MIT License](https://img.shields.io/badge/License-MIT-222222?style=flat-square)](LICENSE)
+
 **Check any Solana token or scan your wallet in 2 seconds before you trade — with a live Round-Trip Exit Test, Onchain Wallet Vulnerability & Post-Quantum Audit, Privy Solana wallets, Jupiter Safe Swap, and shareable Solana Blinks.**
 
-- **Live Demo:** [https://klear.fun](https://klear.fun)
+- **Live App:** [https://klear.fun](https://klear.fun)
 - **Live Solana Blink Preview (`JUP`):** [https://klear.fun/blink?token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN](https://klear.fun/blink?token=JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN)
 
 Built for the **Superteam × CoinGecko Long Tail Hackathon** (*Consumer Apps with CoinGecko Data* track).
 
 > **Data provided by [CoinGecko](https://www.coingecko.com?utm_source=klear&utm_medium=referral)**
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+  U[User / Solana Blink Client] --> UI[Next.js App Router UI + Privy Solana]
+  UI --> API[Server API Routes]
+  API --> CG[CoinGecko Onchain & Simple Price API]
+  API --> RPC[Solana Mainnet RPC / Helius]
+  API --> JUP[Jupiter Quote & Swap v1]
+  API --> BLINK[Solana Actions / Blinks spec]
+```
 
 ---
 
